@@ -5,16 +5,29 @@ The splice-aware aligners commonly used today are mainly [hisat2](https://github
 # Mapping with hisat2
 ## Build hisat2 index
 ```
-hisat2-build -p 8 <ref.fasta> <prefix of index>
+hisat2-build -p 8 <ref.fasta> <ht2_index_base>
 # for example:
 hisat2-build -p 8 S288C_reference_sequence_R64-3-1_20210421.fsa S288C
 ```
 Here are some explain of the options/parameters
-`-p`: number of threads
-
-
+- `-p`: number of threads
+- `<ref.fasta>`: ref sequences
+- `<prefix of index>`: write ht2 data to files with this dir/basename
 ## run hisat2 mapping
+```
+# Single-end data with no-softclip
+hisat2 -x <ht2_index_base> \
+-U <fastq.gz file> \
+-p 8 \
+--summary-file <log file> --new-summary \
+--omit-sec-seq \
+--no-softclip \
+ | samtools sort -@ 4 -o <output>.bam -
+```
 
+#### some options/parameters maybe help:
+- `--max-intronlen`: maximum intron length (500000). 
+- `-t`: 
 
 # Mapping with STAR
 ## Build STAR index

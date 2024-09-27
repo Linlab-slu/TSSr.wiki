@@ -1,16 +1,16 @@
-## install and check available of BSgenome
+## Install and check available of BSgenome
 [BSgenome](https://bioconductor.org/packages/release/bioc/html/BSgenome.html) is a required dependency for TSSr analysis. 
 
-You can check on [here](https://kasperdanielhansen.github.io/genbioconductor/html/BSgenome.html) whether the species you want to analyze already has a ready-made BSgenome. 
+You can check [here](https://kasperdanielhansen.github.io/genbioconductor/html/BSgenome.html) whether the species you want to analyze already has a ready-made BSgenome. 
 
 If so, congratulations! You can simply install and load it like this:
 ```
-# install BSgenome via BiocManager
+# Install BSgenome via BiocManager
 if (!requireNamespace("BiocManager", quietly = TRUE))
   install.packages("BiocManager")
 BiocManager::install("BSgenome")
 
-# install the package you need, take BSgenome.Scerevisiae.UCSC.sacCer3 as example:
+# Install the package you need and take BSgenome.Scerevisiae.UCSC.sacCer3 as an example:
 if (!requireNamespace("BSgenome.Scerevisiae.UCSC.sacCer3", quietly = TRUE))
   BiocManager::install("BSgenome.Scerevisiae.UCSC.sacCer3")
 
@@ -18,7 +18,7 @@ if (!requireNamespace("BSgenome.Scerevisiae.UCSC.sacCer3", quietly = TRUE))
 library(BSgenome)
 library(BSgenome.Scerevisiae.UCSC.sacCer3)
 ```
-Of course, you can use BSgenome to check the available package like:
+Of course, you can use BSgenome to check the available packages like:
 ```
 library(BSgenome)
 available.genomes()
@@ -44,7 +44,7 @@ if (!requireNamespace("BiocManager", quietly = TRUE))
   install.packages("BiocManager")
 BiocManager::install("BSgenome")
 ```
-Or, you can install all the packages by conda:
+Or you can install all the packages by conda:
 ```
 conda install -c conda-forge -c bioconda prompt_toolkit rich r-base bioconductor-bsgenome
 ```
@@ -54,6 +54,6 @@ Use Python to run the autoBSgenome
 cd autoBSgenome
 python autoBSgenome.py
 ```
-This script work with python3, and need download faToTwoBit (This script will download it automatically)
-All input data need is the reference fasta file.
+This script works with python3, and needs download faToTwoBit (This script will download it automatically)
+All input data needed is **the reference fasta file**.
 

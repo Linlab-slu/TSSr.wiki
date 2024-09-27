@@ -28,3 +28,16 @@ available.genomes()
 ## Build BSgenome by yourselves
 ### Build BSgenome with autoBSgenome
 However, most of the time, the species (or strain) you need does not have a ready-made BSgenome. In that case, here's how to build one yourself. Our lab has developed a simple script called [autoBSgenome](https://github.com/JohnnyChen1113/autoBSgenome) for building BSgenome. It's like filling out a survey - just fill in the necessary information and you're done.
+
+step 1: Clone autoBSgenome
+```
+git clone https://github.com/JohnnyChen1113/autoBSgenome.git
+```
+Use Python to run the autoBSgenome
+```
+cd autoBSgenome
+python autoBSgenome.py
+```
+This script work with python3, and need download faToTwoBit (This script will download it automatically)
+All input data need is the reference fasta file.
+

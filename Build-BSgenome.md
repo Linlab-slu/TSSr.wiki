@@ -29,10 +29,27 @@ available.genomes()
 ### Build BSgenome with autoBSgenome
 However, most of the time, the species (or strain) you need does not have a ready-made BSgenome. In that case, here's how to build one yourself. Our lab has developed a simple script called [autoBSgenome](https://github.com/JohnnyChen1113/autoBSgenome) for building BSgenome. It's like filling out a survey - just fill in the necessary information and you're done.
 
-step 1: Clone autoBSgenome
+#### Step 1: clone autoBSgenome
 ```
 git clone https://github.com/JohnnyChen1113/autoBSgenome.git
 ```
+
+#### Step 2: install dependency with pip or conda:
+```
+pip install prompt_toolkit
+pip install rich
+```
+Of course, you still need BSgenome
+```
+if (!requireNamespace("BiocManager", quietly = TRUE))
+  install.packages("BiocManager")
+BiocManager::install("BSgenome")
+```
+Or, you can install all the packages by conda:
+```
+conda install -c conda-forge -c bioconda prompt_toolkit rich r-base bioconductor-bsgenome
+```
+#### Step 3: run the script.
 Use Python to run the autoBSgenome
 ```
 cd autoBSgenome

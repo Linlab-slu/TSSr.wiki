@@ -1,4 +1,3 @@
-# BSgenome
 ## install and check available of BSgenome
 [BSgenome](https://bioconductor.org/packages/release/bioc/html/BSgenome.html) is a required dependency for TSSr analysis. 
 

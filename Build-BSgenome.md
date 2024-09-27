@@ -1,4 +1,4 @@
-[BSgenome](https://bioconductor.org/packages/release/bioc/html/BSgenome.html) is a required dependency for TSSr analysis. You can check on [here](https://kasperdanielhansen.github.io/genbioconductor/html/BSgenome.html) whether the species you want to analyze already has a ready-made BSgenome. If so, congratulations! You can simply install and load it like this:
+[BSgenome](https://bioconductor.org/packages/release/bioc/html/BSgenome.html) is a required dependency for TSSr analysis. You can check on <a href="https://kasperdanielhansen.github.io/genbioconductor/html/BSgenome.html" target="_blank">Here</a> [here](https://kasperdanielhansen.github.io/genbioconductor/html/BSgenome.html) whether the species you want to analyze already has a ready-made BSgenome. If so, congratulations! You can simply install and load it like this:
 ```
 # install BSgenome via BiocManager
 if (!requireNamespace("BiocManager", quietly = TRUE))

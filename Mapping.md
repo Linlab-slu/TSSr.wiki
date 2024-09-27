@@ -16,18 +16,13 @@ Here are some explain of the options/parameters
 ## run hisat2 mapping
 ```
 # Single-end data with no-softclip
-hisat2 -x <ht2_index_base> \
--U <fastq.gz file> \
--p 8 \
---summary-file <log file> --new-summary \
---omit-sec-seq \
---no-softclip \
- | samtools sort -@ 4 -o <output>.bam -
+
+hisat2 -x <ht2_index_base> -U <fastq.gz file> -p 8 --summary-file <log file> --new-summary --omit-sec-seq --no-softclip | samtools sort -@ 4 -o <output>.bam -
 ```
 
 #### some options/parameters maybe help:
-- `--max-intronlen`: maximum intron length (500000). 
-- `-t`: 
+- `--max-intronlen`: maximum intron length (500000). The default maximum intron length of hisat2 is very large and in some cases will cause a small portion of the beginning sequence to align to a particular location. Since we rely on the exact starting position of the alignment to infer the location of the TSS, Therefore, proper limit of maximum intron length can solve this problem to some extent
+- `-t`: print wall-clock time taken by search phases
 
 # Mapping with STAR
 ## Build STAR index

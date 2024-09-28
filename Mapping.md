@@ -24,10 +24,12 @@ hisat2 -x <ht2_index_base> -U <fastq.gz file> -p 8 \
 - `-p`: 
 - `--summary-file & --new-summary`: 
 - `--omit-sec-seq`: put '*' in SEQ and QUAL fields for secondary alignments. Which can reduce the size of the final file
-- `--no-softclip`: 
-- `| samtools sort`: 
-- `-@`: 
-- `-o`: 
+- `--no-softclip`: the `--no-softclip` option disables soft clipping. Softclip is a process where the aligner trims parts of the read that don't match well to the reference genome. By using this option, you force the aligner to include the entire read in the alignment, even if some sections don't align perfectly. This can result in more mismatches at the read ends but keeps the full read information intact.
+- `|`: The pipe operator `|` in Unix/Linux is used to connect the output of one command directly as the input to another. It allows you to chain commands together, enabling efficient data processing without creating intermediate files. By default, hisat2 outputs a `.sam` file, but this file type is disk-occupied. When we pass hisat2 output directly to the samtools sort via the pipe operator, we can directly output a `.bam` format, which is much smaller than the `.sam` format.
+
+- samtools sort`: generate a sorted `.bam` file.
+- `-@`: Number of threads to use
+- `-o`: Output file in `.bam` format.
 #### some options/parameters maybe help:
 - `--max-intronlen`: maximum intron length (500000). The default maximum intron length of hisat2 is very large and in some cases will cause a small portion of the beginning sequence to align to a particular location. Since we rely on the exact starting position of the alignment to infer the location of the TSS, Therefore, proper limit of maximum intron length can solve this problem to some extent
 - `-t`: print wall-clock time taken by search phases

@@ -25,7 +25,7 @@ available.genomes()
 ```
 
 ## Build BSgenome by yourselves
-### Build BSgenome with autoBSgenome
+### Build BSgenome with [autoBSgenome](https://github.com/JohnnyChen1113/autoBSgenome)
 However, most of the time, the species (or strain) you need does not have a ready-made BSgenome. In that case, here's how to build one yourself. Our lab has developed a simple script called [autoBSgenome](https://github.com/JohnnyChen1113/autoBSgenome) for building BSgenome. It's like filling out a survey - just fill in the necessary information and you're done.
 
 #### Step 1: clone autoBSgenome

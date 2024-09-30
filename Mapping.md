@@ -58,14 +58,14 @@ STAR --runMode alignReads --runThreadN 24 \
 - `--outFileNamePrefix`
 - `--genomeDir`
 - `--readFilesIn`
-- `--readFilesCommand`: 
-- `--alignIntronMax`:
+- `--readFilesCommand`: Fastq files are typically compressed in `.gz` format. Therefore, you should use this parameter to specify gzip for decompression
+- `--alignIntronMax`: default value is 1000000, which is far from the real-world situation. Sometimes, when viewing a BAM file in IGV, you may notice incorrect clipping, where the 5' end is mapped to an unexpectedly distant position. This issue could be due to the absence of a maximum intron length limit. Adjusting this parameter can help mitigate the problem to some extent.
 - `--alignEndsType`: by default, is `Local`, you can choose from these four options:
   1. `Local`: standard local alignment with soft-clipping allowed.
   2. `EndToEnd`: force end-to-end read alignment, do not soft-clip
   3. `Extend5pOfRead1`: fully extend only the 5p of the read1, all other ends: local alignment
   4. `Extend5pOfRead12`: fully extend only the 5p of the both read1 and read2, all other ends: local alignment
 
-  As you may know, precise 5' end mapping is critical to TSS analysis, so this option should permit us to get accurate TSS locations.
+  **As you may know, precise 5' end mapping is critical to TSS analysis, so this option should permit us to get accurate TSS locations.**
 #### Some options/parameters may help:
 --limitBAMsortRAM by default...TBA

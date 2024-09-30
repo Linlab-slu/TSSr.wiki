@@ -66,6 +66,7 @@ STAR --runMode genomeGenerate \
 
 ## run STAR mapping
 STAR provides more detail and specific opinions and parameters for mapping.
+### Best practice:
 ```
 STAR --runMode alignReads --runThreadN 24 \
 --outSAMtype BAM SortedByCoordinate
@@ -116,7 +117,18 @@ files (*.gz) use --readFilesCommand zcat OR --readFilesCommand gunzip -c. For bz
     - read2: signal from only 2nd read
 - `--outFilterMatchNmin`: default: 0 int: alignment will be output only if the number of matched bases is higher than or equal to this value.
 - `--outFilterMatchNminOverLread`: default: 0.66 real: sam as `--outFilterMatchNmin`, but normalized to the read length (sum of mates’ lengths for paired-end reads).
-
+- `--genomeLoad`: default: NoSharedMemory
+mode of shared memory usage for the genome files. Only used with
+--runMode alignReads.
+LoadAndKeep
+load genome into shared and keep it in memory after run
+LoadAndRemove
+load genome into shared but remove it after run
+LoadAndExit
+load genome into shared memory and exit, keeping the genome in
+memory for future runs
+Remove: do not map anything, just remove loaded genome from memory
+NoSharedMemory: do not use shared memory, each job will have its own private copy of the genome
 #### 2-pass Mapping
 In the 2-pass mode, STAR performs the alignment in two steps:
 

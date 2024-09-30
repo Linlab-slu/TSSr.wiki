@@ -65,6 +65,7 @@ STAR --runMode alignReads --runThreadN 24 \
   2. `EndToEnd`: force end-to-end read alignment, do not soft-clip
   3. `Extend5pOfRead1`: fully extend only the 5p of the read1, all other ends: local alignment
   4. `Extend5pOfRead12`: fully extend only the 5p of the both read1 and read2, all other ends: local alignment
+
   As you may know, precise 5' end mapping is critical to TSS analysis, so this option should permit us to get accurate TSS locations.
 #### Some options/parameters may help:
 --limitBAMsortRAM by default...TBA

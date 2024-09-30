@@ -114,3 +114,5 @@ files (*.gz) use --readFilesCommand zcat OR --readFilesCommand gunzip -c. For bz
   - 2nd word: 
     - **read1_5p: signal from only 5’ of the 1st read, useful for CAGE/RAMPAGE etc**
     - read2: signal from only 2nd read
+- `--outFilterMatchNmin`: default: 0 int: alignment will be output only if the number of matched bases is higher than or equal to this value.
+- `--outFilterMatchNminOverLread`: default: 0.66 real: sam as `--outFilterMatchNmin`, but normalized to the read length (sum of mates’ lengths for paired-end reads).

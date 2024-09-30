@@ -35,6 +35,32 @@ hisat2 -x <ht2_index_base> -U <fastq.gz file> -p 8 \
 - `-t`: print wall-clock time taken by search phases
 
 # Mapping with STAR
+(Based on STAR version 2.7.11b)
 ## Build STAR index
 
 ## run STAR mapping
+STAR provides more detail and specific opinions and parameters for mapping.
+```
+STAR --runMode alignReads --runThreadN 24 \
+--outSAMtype BAM SortedByCoordinate
+--outSAMorder Paired --outFileNamePrefix <output prefix> \
+--genomeDir <STAR index folder> \
+--readFilesIn <CAGE data> \
+--readFilesCommand zcat \
+--alignIntronMax 2000 \
+--alignEndsType Extend5pOfRead1
+```
+#### explanation
+- `--runMode`
+- `--runThreadN`
+- `--outSAMtype`
+- `--outSAMorder`
+- `--outFileNamePrefix`
+- `--genomeDir`
+- `--readFilesIn`
+- `--readFilesCommand`: 
+- `--alignIntronMax`:
+- `--alignEndsType`: by default is `Local`, means >>> standard local alignment with soft-clipping allowed
+
+#### some options/parameters maybe help:
+--limitBAMsortRAM by default...TBA

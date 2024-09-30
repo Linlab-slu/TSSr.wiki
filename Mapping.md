@@ -51,9 +51,16 @@ STAR --runMode alignReads --runThreadN 24 \
 --alignEndsType Extend5pOfRead1
 ```
 #### explanation
-- `--runMode`
-- `--runThreadN`
-- `--outSAMtype`
+- `--runMode`: 
+- `--runThreadN`: option defines the number of threads to be used for genome generation, it has to be set to the number of available cores on the server node
+- `--outSAMtype`: default: SAM. 
+  1. 1st word:
+    - BAM: output BAM without sorting
+    - SAM: output SAM without sorting
+    - None: no SAM/BAM output
+  2. 2nd, 3rd:
+    - Unsorted: standard unsorted
+    - SortedByCoordinate: sorted by coordinate. This option will allocate extra memory for sorting which can be specified by --limitBAMsortRAM.
 - `--outSAMorder`: default: Paired. type of sorting for the SAM output. The optional options are:
   1. Paired: one mate after the other for all paired alignments.
   2. PairedKeepInputOrder: one mate after the other for all paired alignments, the order is kept the same as in the input FASTQ files.
@@ -71,8 +78,9 @@ files (*.gz) use --readFilesCommand zcat OR --readFilesCommand gunzip -c. For bz
 
   **As you may know, precise 5' end mapping is critical to TSS analysis, so this option should permit us to get accurate TSS locations.**
 #### Some options/parameters may help:
---limitBAMsortRAM by default...TBA
---outWigType: default: None. type of signal output, e.g. "bedGraph" OR "bedGraph read1 5p". Requires sorted BAM: {outSAMtype BAM SortedByCoordinate .
+- `--limitBAMsortRAM`: by default...TBA
+
+- `--outWigType`: default: None. type of signal output, e.g. "bedGraph" OR "bedGraph read1 5p". **Requires sorted BAM: --outSAMtype BAM SortedByCoordinate**
   - 1st word:
     - None: no signal output
     - bedGraph: bedGraph format

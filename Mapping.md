@@ -116,3 +116,19 @@ files (*.gz) use --readFilesCommand zcat OR --readFilesCommand gunzip -c. For bz
     - read2: signal from only 2nd read
 - `--outFilterMatchNmin`: default: 0 int: alignment will be output only if the number of matched bases is higher than or equal to this value.
 - `--outFilterMatchNminOverLread`: default: 0.66 real: sam as `--outFilterMatchNmin`, but normalized to the read length (sum of mates’ lengths for paired-end reads).
+
+#### 2-pass Mapping
+In the 2-pass mode, STAR performs the alignment in two steps:
+
+
+> First pass: STAR aligns the RNA-seq reads to the genome and generates alignment files and splice junctions.
+
+> Second pass: The genome indices are re-generated using the splice junctions obtained from the first pass. Then, STAR re-maps all the reads.
+**The 2-pass mode is highly recommended if your goal is to robustly and accurately identify novel splice junctions for differential splicing analysis and variant discovery.**
+
+`--twopassMode` string: 2-pass mapping mode.
+
+- None: 1-pass mapping (default)
+- Basic: basic 2-pass mapping, with all 1st pass junctions inserted into the genome indices on the fly
+
+`--twopass1readsN` int: number of reads to process for the 1st step. Use very large number (or default -1) to map all reads in the first step. (default: -1)

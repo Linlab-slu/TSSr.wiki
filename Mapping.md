@@ -3,6 +3,7 @@ mapping is an important part of the transcript start site (TSS) analysis. Only w
 The splice-aware aligners commonly used today are mainly [hisat2](https://github.com/DaehwanKimLab/hisat2) and [STAR](https://github.com/alexdobin/STAR).
 
 # Mapping with hisat2
+hisat2 is an easy-to-use, extremely fast and accurate aligner. There are two main steps to using hisat2: **building an index** and **mapping**
 ## Build hisat2 index
 ```
 hisat2-build -p 8 <ref.fasta> <ht2_index_base>
@@ -21,9 +22,9 @@ hisat2 -x <ht2_index_base> -U <fastq.gz file> -p 8 \
 --summary-file <log file> --new-summary --omit-sec-seq \
 --no-softclip | samtools sort -@ 4 -o <output>.bam -
 ```
-- `-p`: 
-- `--summary-file & --new-summary`: 
-- `--omit-sec-seq`: put '*' in SEQ and QUAL fields for secondary alignments. Which can reduce the size of the final file
+- `-p`: number of threads.
+- `--summary-file & --new-summary`: Set up the log file and output it as machine-friendly.
+- `--omit-sec-seq`: put '*' in SEQ and QUAL fields for secondary alignments. **Which can reduce the size of the final file.**
 - `--no-softclip`: the `--no-softclip` option disables soft clipping. Softclip is a process where the aligner trims parts of the read that don't match well to the reference genome. By using this option, you force the aligner to include the entire read in the alignment, even if some sections don't align perfectly. This can result in more mismatches at the read ends but keeps the full read information intact.
 - `|`: The pipe operator `|` in Unix/Linux is used to connect the output of one command directly as the input to another. It allows you to chain commands together, enabling efficient data processing without creating intermediate files. By default, hisat2 outputs a `.sam` file, but this file type is disk-occupied. When we pass hisat2 output directly to the samtools sort via the pipe operator, we can directly output a `.bam` format, which is much smaller than the `.sam` format.
 
@@ -32,7 +33,8 @@ hisat2 -x <ht2_index_base> -U <fastq.gz file> -p 8 \
 - `-o`: Output file in `.bam` format.
 #### some options/parameters maybe help:
 - `--max-intronlen`: maximum intron length (500000). The default maximum intron length of hisat2 is very large and in some cases will cause a small portion of the beginning sequence to align to a particular location. Since we rely on the exact starting position of the alignment to infer the location of the TSS, Therefore, proper limit of maximum intron length can solve this problem to some extent
-- `-t`: print wall-clock time taken by search phases
+- `-t`: print wall-clock time taken by search phases.
+- `--sensitive` and `--very-sensitive`: 
 
 # Mapping with STAR
 (Based on STAR version 2.7.11b)

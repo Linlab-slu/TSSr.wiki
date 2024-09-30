@@ -51,7 +51,7 @@ STAR --runMode alignReads --runThreadN 24 \
 --alignEndsType Extend5pOfRead1
 ```
 #### explanation
-- `--runMode`: 
+- `--runMode`: alignReads: map reads.
 - `--runThreadN`: option defines the number of threads to be used for genome generation, it has to be set to the number of available cores on the server node
 - `--outSAMtype`: default: SAM. 
   1. 1st word:

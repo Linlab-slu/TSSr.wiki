@@ -38,6 +38,30 @@ hisat2 -x <ht2_index_base> -U <fastq.gz file> -p 8 \
 (Based on STAR version 2.7.11b)
 ## Build STAR index
 
+```
+STAR --runMode genomeGenerate \
+--runThreadN 24 \
+--genomeSAindexNbases 10 \
+--sjdbGTFfile <gtf file of reference genome> \
+--genomeDir <STAR index output folder> \
+--genomeFastaFiles <reference genome in .fasta format>
+
+# For example:
+STAR --runMode genomeGenerate \
+--runThreadN 24 \
+--genomeSAindexNbases 10 \
+--sjdbGTFfile yHMPu5000035644_yarrowia_deformans_180604.final.gtf \
+--genomeDir Yarrowia_deformans_starIndex \
+--genomeFastaFiles yHMPu5000035644_yarrowia_deformans_180604.fas
+```
+#### explanation
+- `--runMode`: 
+- `--runThreadN`: option defines the number of threads to be used for genome generation, it has to be set to the number of available cores on the server node
+- `--genomeSAindexNbases`: For small genomes, the parameter **--genomeSAindexNbases must to be scaled down**, with a typical value of min(14, log2(GenomeLength)/2 - 1). For example, for 1 megaBase genome, this is equal to 9, for 100 kiloBase genome, this is equal to 7.
+- `--sjdbGTFfile`: 
+- `--genomeDir`: 
+- `--genomeFastaFiles`: 
+
 ## run STAR mapping
 STAR provides more detail and specific opinions and parameters for mapping.
 ```
@@ -52,7 +76,7 @@ STAR --runMode alignReads --runThreadN 24 \
 ```
 #### explanation
 - `--runMode`: alignReads: map reads.
-- `--runThreadN`: option defines the number of threads to be used for genome generation, it has to be set to the number of available cores on the server node
+- `--runThreadN`: 
 - `--outSAMtype`: default: SAM. 
   1. 1st word:
     - BAM: output BAM without sorting

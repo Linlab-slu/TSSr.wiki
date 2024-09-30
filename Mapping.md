@@ -54,10 +54,12 @@ STAR --runMode alignReads --runThreadN 24 \
 - `--runMode`
 - `--runThreadN`
 - `--outSAMtype`
-- `--outSAMorder`
-- `--outFileNamePrefix`
-- `--genomeDir`
-- `--readFilesIn`: name(s) (with path) of the files containing the sequences to be mapped (e.g. RNA-seq FASTQ files). If using Illumina paired-end reads, the read1 and read2 files have to be supplied. STAR can process both FASTA and FASTQ files. Multi-line (i.e. sequence split in multiple lines) FASTA (but not FASTQ) files are supported. If the read files are compressed, use the --readFilesCommand UncompressionCommand option, where UncompressionCommand is the un-compression command that takes the file name as input parameter, and sends the uncompressed output to stdout. For example, for gzipped
+- `--outSAMorder`: default: Paired. type of sorting for the SAM output. The optional options are:
+  1. Paired: one mate after the other for all paired alignments.
+  2. PairedKeepInputOrder: one mate after the other for all paired alignments, the order is kept the same as in the input FASTQ files.
+- `--outFileNamePrefix`: output files name prefix (including full or relative path). Can only be defined on the command line.
+- `--genomeDir`: path to the directory where genome files are stored (for --runMode alignReads) or will be generated (for --runMode generateGenome).
+- `--readFilesIn`: **name(s) (with path) of the files containing the sequences to be mapped (e.g. RNA-seq FASTQ files).** If using Illumina paired-end reads, the read1 and read2 files have to be supplied. STAR can process both FASTA and FASTQ files. Multi-line (i.e. sequence split in multiple lines) FASTA (but not FASTQ) files are supported. If the read files are compressed, use the --readFilesCommand UncompressionCommand option, where UncompressionCommand is the un-compression command that takes the file name as input parameter, and sends the uncompressed output to stdout. For example, for gzipped
 files (*.gz) use --readFilesCommand zcat OR --readFilesCommand gunzip -c. For bzip2-compressed files, use --readFilesCommand bunzip2 -c.
 - `--readFilesCommand`: Fastq files are typically compressed in `.gz` format. Therefore, you should use this parameter to specify gzip for decompression
 - `--alignIntronMax`: default value is 1000000, which is far from the real-world situation. Sometimes, when viewing a BAM file in IGV, you may notice incorrect clipping, where the 5' end is mapped to an unexpectedly distant position. This issue could be due to the absence of a maximum intron length limit. Adjusting this parameter can help mitigate the problem to some extent.
@@ -70,3 +72,11 @@ files (*.gz) use --readFilesCommand zcat OR --readFilesCommand gunzip -c. For bz
   **As you may know, precise 5' end mapping is critical to TSS analysis, so this option should permit us to get accurate TSS locations.**
 #### Some options/parameters may help:
 --limitBAMsortRAM by default...TBA
+--outWigType: default: None. type of signal output, e.g. "bedGraph" OR "bedGraph read1 5p". Requires sorted BAM: {outSAMtype BAM SortedByCoordinate .
+  - 1st word:
+    - None: no signal output
+    - bedGraph: bedGraph format
+    - wiggle: wiggle format
+  - 2nd word: 
+    - **read1_5p: signal from only 5’ of the 1st read, useful for CAGE/RAMPAGE etc**
+    - read2: signal from only 2nd read

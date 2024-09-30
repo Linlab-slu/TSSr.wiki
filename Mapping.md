@@ -60,7 +60,11 @@ STAR --runMode alignReads --runThreadN 24 \
 - `--readFilesIn`
 - `--readFilesCommand`: 
 - `--alignIntronMax`:
-- `--alignEndsType`: by default is `Local`, means >>> standard local alignment with soft-clipping allowed
+- `--alignEndsType`: by default is `Local`, you can choose from this four options:
+  1. `Local`: standard local alignment with soft-clipping allowed.
+  2. `EndToEnd`: force end-to-end read alignment, do not soft-clip
+  3. `Extend5pOfRead1`: fully extend only the 5p of the read1, all other ends: local alignment
+  4. `Extend5pOfRead12`: fully extend only the 5p of the both read1 and read2, all other ends: local alignment
 
 #### some options/parameters maybe help:
 --limitBAMsortRAM by default...TBA

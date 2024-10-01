@@ -144,3 +144,4 @@ In the 2-pass mode, STAR performs the alignment in two steps:
 - Basic: basic 2-pass mapping, with all 1st pass junctions inserted into the genome indices on the fly
 
 `--twopass1readsN` int: number of reads to process for the 1st step. Use very large number (or default -1) to map all reads in the first step. (default: -1)
+

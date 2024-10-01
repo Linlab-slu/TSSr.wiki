@@ -1,3 +1,3 @@
-- BSgenome
-- Mapping
-- FAQ
+- # [BSgenome](https://github.com/Linlab-slu/TSSr/wiki/Build-BSgenome)
+- # [Mapping](https://github.com/Linlab-slu/TSSr/wiki/Mapping)
+- # [FAQ](https://github.com/Linlab-slu/TSSr/wiki/Frequently-asked-question-(FAQ))

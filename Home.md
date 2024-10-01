@@ -1,7 +1,7 @@
 Welcome to the TSSr wiki!
 We will introduce some preparatory steps for your data before importing it into TSSr!
 
-### 1. [Build BSgenome](https://github.com/Linlab-slu/TSSr/wiki/Build-BSgenome) 
+### 1. [How to find or build a BSgenome package for your species](https://github.com/Linlab-slu/TSSr/wiki/Build-BSgenome) 
 ### 2. [Mapping reads to genome with hisat2 / STAR](https://github.com/Linlab-slu/TSSr/wiki/Mapping)
 
 If you have questions, please refer to [FAQ](https://github.com/Linlab-slu/TSSr/wiki/Build-BSgenome) first to check if your question already be answered or not. If not, please pose your question in [Issues](https://github.com/Linlab-slu/TSSr/issues).

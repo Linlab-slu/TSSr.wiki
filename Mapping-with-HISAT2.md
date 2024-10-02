@@ -5,6 +5,7 @@ The splice-aware aligners commonly used today are mainly [hisat2](https://github
 Please refer: [Mapping reads to genome with STAR](https://github.com/Linlab-slu/TSSr/wiki/Mapping-with-STAR)
 
 # Mapping with hisat2
+(Based on HISAT2 version 2.2.1)
 hisat2 is an easy-to-use, extremely fast and accurate aligner. There are two main steps to using hisat2: **building an index** and **mapping**
 ## Build hisat2 index
 ```

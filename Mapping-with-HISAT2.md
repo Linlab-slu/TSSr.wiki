@@ -9,6 +9,7 @@ Please refer: [Mapping reads to genome with STAR](https://github.com/Linlab-slu/
 
 hisat2 is an easy-to-use, extremely fast and accurate aligner. There are two main steps to using hisat2: **building an index** and **mapping**
 ## Build hisat2 index
+### 1. If you only have the reference genome in `.fasta` file, you can build index easily:
 ```
 hisat2-build -p 8 <ref.fasta> <ht2_index_base>
 # for example:
@@ -18,6 +19,34 @@ Here are some explain of the options/parameters
 - `-p`: number of threads
 - `<ref.fasta>`: ref sequences
 - `<prefix of index>`: write ht2 data to files with this dir/basename
+
+### 2. If you have a genome structure annotation in `.gtf` format, you can build the index with it:
+```
+# extract exon information
+hisat2_extract_exons.py <gtf file> > exon.txt
+hisat2_extract_exons.py saccharomyces_cerevisiae_R64-3-1_20210421.gtf > exon.txt
+
+# extract splice sites information
+hisat2_extract_splice_sites.py <gtf file> > splice.txt
+hisat2_extract_splice_sites.py saccharomyces_cerevisiae_R64-3-1_20210421.gtf > splice.txt
+
+# Build index with exon and splice site information
+hisat2-build -p 8 --ss splice.txt --exon exon.txt <ref.fasta> <ht2_index_base>
+hisat2-build -p 8 --ss splice.txt --exon exon.txt S288C_reference_sequence_R64-3-1_20210421.fsa S288C
+
+```
+
+If you only have genome structure annotation in `.gff` format, you can convert it to `.gtf` format with AGAT
+```
+# if you haven't install AGAT, you can install it with conda
+conda install -c bioconda agat
+
+agat_convert_sp_gff2gtf.pl --gff <input gff> -o <output gtf file>
+
+# for example:
+agat_convert_sp_gff2gtf.pl --gff saccharomyces_cerevisiae_R64-3-1_20210421.gff -o saccharomyces_cerevisiae_R64-3-1_20210421.gtf
+```
+
 ## run hisat2 mapping
 ```
 # Single-end data with no-softclip

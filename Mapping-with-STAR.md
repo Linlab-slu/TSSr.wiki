@@ -40,7 +40,7 @@ STAR --runMode alignReads --runThreadN 24 \
 --genomeDir <STAR index folder> \
 --readFilesIn <CAGE data> \
 --readFilesCommand zcat \
---alignIntronMax 2000 \
+--alignIntronMax <max intron length> \
 --alignEndsType Extend5pOfRead1
 ```
 #### explanation

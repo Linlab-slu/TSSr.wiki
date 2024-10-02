@@ -1,3 +1,4 @@
 - # [BSgenome](https://github.com/Linlab-slu/TSSr/wiki/Build-BSgenome)
-- # [Mapping](https://github.com/Linlab-slu/TSSr/wiki/Mapping)
+- # [Mapping with HISAT2](https://github.com/Linlab-slu/TSSr/wiki/Mapping-with-HISAT2)
+- # [Mapping with STAR](https://github.com/Linlab-slu/TSSr/wiki/Mapping-with-STAR)
 - # [FAQ](https://github.com/Linlab-slu/TSSr/wiki/Frequently-asked-question-(FAQ))

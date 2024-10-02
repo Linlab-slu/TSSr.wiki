@@ -12,6 +12,7 @@ hisat2 is an easy-to-use, extremely fast and accurate aligner. There are two mai
 ### 1. If you only have the reference genome in `.fasta` file, you can build index easily:
 ```
 hisat2-build -p 8 <ref.fasta> <ht2_index_base>
+
 # for example:
 hisat2-build -p 8 S288C_reference_sequence_R64-3-1_20210421.fsa S288C
 ```
@@ -35,6 +36,8 @@ hisat2-build -p 8 --ss splice.txt --exon exon.txt <ref.fasta> <ht2_index_base>
 hisat2-build -p 8 --ss splice.txt --exon exon.txt S288C_reference_sequence_R64-3-1_20210421.fsa S288C
 
 ```
+What is the difference and what should I choose?
+
 
 If you only have genome structure annotation in `.gff` format, you can convert it to `.gtf` format with AGAT
 ```
@@ -69,3 +72,4 @@ hisat2 -x <ht2_index_base> -U <fastq.gz file> -p 8 \
 - `-t`: print wall-clock time taken by search phases.
 - `--sensitive` and `--very-sensitive`: 
 
+more options and parameters can be found here: http://daehwankimlab.github.io/hisat2/manual/

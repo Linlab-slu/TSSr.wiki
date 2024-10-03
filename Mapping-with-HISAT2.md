@@ -68,7 +68,7 @@ Calls: getTSS ... IRanges -> .new_IRanges -> .new_IRanges_from_start_width
 In addition: There were 26 warnings (use warnings() to see them)
 Execution halted
 ```
-So, you can remove this option when you run hisat2 mapping, or manually remove flag value larger than 256 by `samtools view`.
+So, you can remove this option when you run hisat2 mapping, or manually remove flag value larger than 256 by `samtools view -F 256`.
 
 - `--no-softclip`: the `--no-softclip` option disables soft clipping. Softclip is a process where the aligner trims parts of the read that don't match well to the reference genome. By using this option, you force the aligner to include the entire read in the alignment, even if some sections don't align perfectly. This can result in more mismatches at the read ends but keeps the full read information intact.
 - `|`: The pipe operator `|` in Unix/Linux is used to connect the output of one command directly as the input to another. It allows you to chain commands together, enabling efficient data processing without creating intermediate files. By default, hisat2 outputs a `.sam` file, but this file type is disk-occupied. When we pass hisat2 output directly to the samtools sort via the pipe operator, we can directly output a `.bam` format, which is much smaller than the `.sam` format.

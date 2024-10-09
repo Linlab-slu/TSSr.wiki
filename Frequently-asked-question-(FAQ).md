@@ -1,4 +1,29 @@
 ## Q1: Could I use TSSr without BSgenome? [issues#18](https://github.com/Linlab-slu/TSSr/issues/18)
-A1: In the current phase (2024-09-30), the current version (v0.99.1), TSSr is also highly dependent on and integrated with BSgenome and BSgenome packages for the species being processed.
+A1: No. In the current phase (2024-09-30), the current version (v0.99.1), TSSr is also highly dependent on and integrated with BSgenome and BSgenome packages for the species being processed.
 
-## Q2: TBA
+## Q2: Sometimes the exported `TSS_correlation_plot_of_all_samples.pdf` is too large to open. Is there any solution?
+
+
+A2: Yes, you can use `poppler` to reduce the size of the PDF. 
+
+First, install `poppler` using `conda`:
+```bash
+conda install -c conda-forge poppler
+```
+
+Once installed, you can use the `pdftoppm` tool from `poppler` to convert the PDF into a more manageable format, such as PNG or JPEG, or optimize the PDF for easier viewing. For example:
+```
+# convert to png format
+pdftoppm -png input.pdf output_prefix
+
+# for example
+pdftoppm -png TSS_correlation_plot_of_all_samples.pdf TSS_correlation_plot_of_all_samples
+```
+It will output a file with the name: `TSS_correlation_plot_of_all_samples-1.png`.
+
+You can also convert the pdf format to other formats like: `JEPG`, `TIFF` and `PPM` (Portable Pixmap Format, default)
+
+Also, you can set image resolution to 300 DPI by using `-r` option:
+```
+pdftoppm -png -r 300 input.pdf output_prefix
+```

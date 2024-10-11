@@ -27,20 +27,7 @@ STAR --runMode genomeGenerate \
 ```
 ### Mapping with STAR
 ```
-STAR --runMode genomeGenerate \
---runThreadN 24 \
---genomeSAindexNbases 10 \
---sjdbGTFfile <gtf file of reference genome> \
---genomeDir <STAR index output folder> \
---genomeFastaFiles <reference genome in .fasta format>
 
-# For example:
-STAR --runMode genomeGenerate \
---runThreadN 24 \
---genomeSAindexNbases 10 \
---sjdbGTFfile yHMPu5000035644_yarrowia_deformans_180604.final.gtf \
---genomeDir Yarrowia_deformans_starIndex \
---genomeFastaFiles yHMPu5000035644_yarrowia_deformans_180604.fas
 ```
 
 ----

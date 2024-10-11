@@ -1,11 +1,31 @@
-# Mapping with STAR
-(Based on STAR version 2.7.11b)
-## Build STAR index
 mapping is an important part of the transcript start site (TSS) analysis. Only with correct mapping results can correct TSS locations be obtained.
 
 The splice-aware aligners commonly used today are mainly [hisat2](https://github.com/DaehwanKimLab/hisat2) and [STAR](https://github.com/alexdobin/STAR).
 
-Please refer: [Mapping reads to genome with hisat2](https://github.com/Linlab-slu/TSSr/wiki/Mapping-with-HISAT2)
+If you want try hisat2: [Mapping reads to genome with hisat2](https://github.com/Linlab-slu/TSSr/wiki/Mapping-with-HISAT2)
+
+# Mapping with STAR
+(Based on STAR version 2.7.11b)
+You can find STAR manual here: https://github.com/alexdobin/STAR/blob/master/doc/STARmanual.pdf
+
+## Quick start
+
+### Build STAR index
+```
+STAR --runMode genomeGenerate \
+--runThreadN 8 \
+--sjdbGTFfile <.gtf file> \
+--genomeDir <genome index output folder> \
+--genomeFastaFiles <genome file>
+
+# For example:
+STAR --runMode genomeGenerate \
+--runThreadN 8 \
+--sjdbGTFfile Schizosaccharomyces_pombe.ASM294v2.31_updated_chr_names.gtf \
+--genomeDir pombe_starIndex \
+--genomeFastaFiles Schizosaccharomyces_pombe_all_chromosomes_updated_chr_names.fa
+```
+### Mapping with STAR
 ```
 STAR --runMode genomeGenerate \
 --runThreadN 24 \
@@ -22,12 +42,14 @@ STAR --runMode genomeGenerate \
 --genomeDir Yarrowia_deformans_starIndex \
 --genomeFastaFiles yHMPu5000035644_yarrowia_deformans_180604.fas
 ```
+
+----
 #### explanation
-- `--runMode`: 
-- `--runThreadN`: option defines the number of threads to be used for genome generation, it has to be set to the number of available cores on the server node
+- `--runMode`: Mainly `genomeGenerate` and `alignReads`. `genomeGenerate` is for generate genome index file. `alignReads` is for mapping reads to genome.
+- `--runThreadN`: option defines the number of threads to be used for genome generation, it has to be set to the number of available cores on the server node. You can use `lscpu` to get info of how many threads are available on the server. 
 - `--genomeSAindexNbases`: For small genomes, the parameter **--genomeSAindexNbases must to be scaled down**, with a typical value of min(14, log2(GenomeLength)/2 - 1). For example, for 1 megaBase genome, this is equal to 9, for 100 kiloBase genome, this is equal to 7.
-- `--sjdbGTFfile`: 
-- `--genomeDir`: 
+- `--sjdbGTFfile`: path to the GTF file with annotations
+- `--genomeDir`: specifies path to the directory (henceforth called "genome directory" where the genome indices are stored. This directory has to be created (with mkdir) before STAR run and needs to have writing permissions. It is recommended to remove all files from the genome directory before running the genome generation step. This directory path will have to be supplied at the mapping step to identify the reference genome.
 - `--genomeFastaFiles`: 
 
 ## run STAR mapping
@@ -71,8 +93,14 @@ files (*.gz) use --readFilesCommand zcat OR --readFilesCommand gunzip -c. For bz
 
   **As you may know, precise 5' end mapping is critical to TSS analysis, so this option should permit us to get accurate TSS locations.**
 #### Some options/parameters may help:
-- `--limitBAMsortRAM`: by default...TBA
+- `--limitBAMsortRAM`: by default the value is 0. But sometimes you will meet this kind of error:
+```
+EXITING because of fatal ERROR: not enough memory for BAM sorting:
+SOLUTION: re-run STAR with at least --limitBAMsortRAM xxxxx(a large value, e.g. 1317991407)
+```
+So a good idea is set this value to a large value when you run STAR mapping.
 
+**The**
 - `--outWigType`: default: None. type of signal output, e.g. "bedGraph" OR "bedGraph read1 5p". **Requires sorted BAM: --outSAMtype BAM SortedByCoordinate**
   - 1st word:
     - None: no signal output
@@ -81,6 +109,13 @@ files (*.gz) use --readFilesCommand zcat OR --readFilesCommand gunzip -c. For bz
   - 2nd word: 
     - **read1_5p: signal from only 5’ of the 1st read, useful for CAGE/RAMPAGE etc**
     - read2: signal from only 2nd read
+- `--outWigStrand`: string: strandedness of wiggle/bedGraph output
+    - Stranded: separate strands, str1 and str2
+    - Unstranded: collapsed strands
+- `--outWigNorm`: default: RPM. string: type of normalization for the signal
+    - RPM: reads per million of mapped reads
+    - None: no normalization, "raw" counts
+
 - `--outFilterMatchNmin`: default: 0 int: alignment will be output only if the number of matched bases is higher than or equal to this value.
 - `--outFilterMatchNminOverLread`: default: 0.66 real: sam as `--outFilterMatchNmin`, but normalized to the read length (sum of mates’ lengths for paired-end reads).
 - `--genomeLoad`: default: NoSharedMemory

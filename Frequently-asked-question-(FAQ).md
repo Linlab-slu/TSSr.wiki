@@ -27,3 +27,6 @@ Also, you can set image resolution to 300 DPI by using `-r` option:
 ```
 pdftoppm -png -r 300 input.pdf output_prefix
 ```
+
+## Q3: Why do we use splice-aware aligners for mapping CAGE data instead of non-splice-aware aligners like Bowtie/Bowtie2?
+Because there are intron

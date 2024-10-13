@@ -1,6 +1,8 @@
 ## Q1: Could I use TSSr without BSgenome? [issues#18](https://github.com/Linlab-slu/TSSr/issues/18)
 A1: No. In the current phase (2024-09-30), the current version (v0.99.1), TSSr is also highly dependent on and integrated with BSgenome and BSgenome packages for the species being processed.
 
+---
+
 ## Q2: Sometimes the exported `TSS_correlation_plot_of_all_samples.pdf` is too large to open. Is there any solution?
 
 
@@ -28,5 +30,15 @@ Also, you can set image resolution to 300 DPI by using `-r` option:
 pdftoppm -png -r 300 input.pdf output_prefix
 ```
 
+---
+
 ## Q3: Why do we use splice-aware aligners for mapping CAGE data instead of non-splice-aware aligners like Bowtie/Bowtie2?
-Because there are intron
+Because there are introns in UTR region. According to [this paper](https://genomebiology.biomedcentral.com/articles/10.1186/gb-2010-11-3-r29):
+> Approximately 35% of human genes contain introns within the 5' untranslated region (UTR).
+
+So if you are using a non-splice-aware aligner, like bowtie2, the reads could not find proper mapping region.
+ 
+---
+
+## Q4: How can we determine the overall intron landscape within UTR regions of a species?
+

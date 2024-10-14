@@ -35,10 +35,8 @@ sampleLabels <- c(
 myTSSr <- new("TSSr", genomeName = genomeName
             ,inputFiles = inputFiles
             ,inputFilesType = inputFilesType
-            ,sampleLabels = 
-            ,sampleLabelsMerged = c(
-                                    "",
-                                )
+            ,sampleLabels = sampleLabels
+            ,sampleLabelsMerged = organismName
             ,mergeIndex = mergeIndex
             ,organismName = organismName)
 getTSS(myTSSr)

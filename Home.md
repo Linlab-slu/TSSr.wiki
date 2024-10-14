@@ -6,7 +6,7 @@ We will introduce some preparatory steps for your data before importing it into 
 ### 2. Mapping
 * [2.1 Mapping reads to genome with STAR](https://github.com/Linlab-slu/TSSr/wiki/Mapping-with-STAR) (Recommend)
 * [2.2 Mapping reads to genome with hisat2](https://github.com/Linlab-slu/TSSr/wiki/Mapping-with-HISAT2) (Try STAR first please 😄 )
-### 3. Real-world examples to run TSSr (TBA)
+### 3. [Real-world examples to run TSSr (TBA)](https://github.com/Linlab-slu/TSSr/wiki/Real%E2%80%90world-examples-to-run-TSSr)
 ### 4. Benchmark
 * Pombe
 

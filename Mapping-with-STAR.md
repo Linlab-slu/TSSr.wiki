@@ -8,7 +8,7 @@ If you want try hisat2: [Mapping reads to genome with hisat2](https://github.com
 (Based on STAR version 2.7.11b)
 You can find STAR manual here: https://github.com/alexdobin/STAR/blob/master/doc/STARmanual.pdf
 
-## Quick start
+## Best practice
 
 ### Build STAR index
 ```
@@ -27,7 +27,14 @@ STAR --runMode genomeGenerate \
 ```
 ### Mapping with STAR
 ```
-
+STAR --runMode alignReads --runThreadN 24 \
+--outSAMtype BAM SortedByCoordinate
+--outSAMorder Paired --outFileNamePrefix <output prefix> \
+--genomeDir <STAR index folder> \
+--readFilesIn <CAGE data> \
+--readFilesCommand zcat \
+--alignIntronMax <max intron length> \
+--alignEndsType Extend5pOfRead1
 ```
 
 ----
@@ -39,19 +46,8 @@ STAR --runMode genomeGenerate \
 - `--genomeDir`: specifies path to the directory (henceforth called "genome directory" where the genome indices are stored. This directory has to be created (with mkdir) before STAR run and needs to have writing permissions. It is recommended to remove all files from the genome directory before running the genome generation step. This directory path will have to be supplied at the mapping step to identify the reference genome.
 - `--genomeFastaFiles`: 
 
-## run STAR mapping
-STAR provides more detail and specific opinions and parameters for mapping.
-### Best practice:
-```
-STAR --runMode alignReads --runThreadN 24 \
---outSAMtype BAM SortedByCoordinate
---outSAMorder Paired --outFileNamePrefix <output prefix> \
---genomeDir <STAR index folder> \
---readFilesIn <CAGE data> \
---readFilesCommand zcat \
---alignIntronMax <max intron length> \
---alignEndsType Extend5pOfRead1
-```
+
+
 #### explanation
 - `--runMode`: alignReads: map reads.
 - `--runThreadN`: 
@@ -87,21 +83,7 @@ SOLUTION: re-run STAR with at least --limitBAMsortRAM xxxxx(a large value, e.g. 
 ```
 So a good idea is set this value to a large value when you run STAR mapping.
 
-**The**
-- `--outWigType`: default: None. type of signal output, e.g. "bedGraph" OR "bedGraph read1 5p". **Requires sorted BAM: --outSAMtype BAM SortedByCoordinate**
-  - 1st word:
-    - None: no signal output
-    - bedGraph: bedGraph format
-    - wiggle: wiggle format
-  - 2nd word: 
-    - **read1_5p: signal from only 5’ of the 1st read, useful for CAGE/RAMPAGE etc**
-    - read2: signal from only 2nd read
-- `--outWigStrand`: string: strandedness of wiggle/bedGraph output
-    - Stranded: separate strands, str1 and str2
-    - Unstranded: collapsed strands
-- `--outWigNorm`: default: RPM. string: type of normalization for the signal
-    - RPM: reads per million of mapped reads
-    - None: no normalization, "raw" counts
+
 
 - `--outFilterMatchNmin`: default: 0 int: alignment will be output only if the number of matched bases is higher than or equal to this value.
 - `--outFilterMatchNminOverLread`: default: 0.66 real: sam as `--outFilterMatchNmin`, but normalized to the read length (sum of mates’ lengths for paired-end reads).
@@ -133,3 +115,19 @@ In the 2-pass mode, STAR performs the alignment in two steps:
 
 `--twopass1readsN` int: number of reads to process for the 1st step. Use very large number (or default -1) to map all reads in the first step. (default: -1)
 
+**Tried but deprecated options**
+Although STAR can generate a bedGraph or wiggle file as output, we find it unsuitable for CAGE data. Because STAR only assign TSS with the first base location as TSS, while in most cases there are G-cap or multiple G there, which will generate incorrect TSS.
+- `--outWigType`: default: None. type of signal output, e.g. "bedGraph" OR "bedGraph read1 5p". **Requires sorted BAM: --outSAMtype BAM SortedByCoordinate**
+  - 1st word:
+    - None: no signal output
+    - bedGraph: bedGraph format
+    - wiggle: wiggle format
+  - 2nd word: 
+    - **read1_5p: signal from only 5’ of the 1st read, useful for CAGE/RAMPAGE etc**
+    - read2: signal from only 2nd read
+- `--outWigStrand`: string: strandedness of wiggle/bedGraph output
+    - Stranded: separate strands, str1 and str2
+    - Unstranded: collapsed strands
+- `--outWigNorm`: default: RPM. string: type of normalization for the signal
+    - RPM: reads per million of mapped reads
+    - None: no normalization, "raw" counts

@@ -7,7 +7,7 @@ We will introduce some preparatory steps for your data before importing it into 
 * [2.1 Generate quality report]()
 * [2.2 Quality control]()
 * [2.3 rRNA removal]()
-* [(optional) barcode / ]
+* [(optional) barcode / linker / adapter removal]()
 ### 3. Mapping
 * [3.1 Mapping reads to genome with STAR](https://github.com/Linlab-slu/TSSr/wiki/Mapping-with-STAR) (Recommend)
 * [3.2 Mapping reads to genome with hisat2](https://github.com/Linlab-slu/TSSr/wiki/Mapping-with-HISAT2) (Try STAR first please 😄 )

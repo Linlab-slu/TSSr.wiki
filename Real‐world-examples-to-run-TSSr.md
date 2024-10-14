@@ -7,14 +7,6 @@ We will use data from [this paper](https://genome.cshlp.org/content/31/1/51.full
 # 1. Generate `.bw` / `.bedGraph` format files from CAGE (CAGE-like) data
 If you want to generate both plus and minus strand TSS singal in `.bw` format or `bedGraph`.
 
-## First step: 
-generate or find a BSgenome package for your species / strain. Please refer to: https://github.com/Linlab-slu/TSSr/wiki/Build-BSgenome
-
-## Second step:
-
-## Third step:
-
-## Forth step: run TSSr
 ```R
 ##########Load packages################
 library(TSSr)

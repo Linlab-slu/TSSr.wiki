@@ -16,9 +16,11 @@ generate or find a BSgenome package for your species / strain. Please refer to: 
 
 ## Forth step: run TSSr
 ```R
+##########Load packages################
 library(TSSr)
 library(Rsamtools)
 library(BSgenome.Spombe.NCBI.ASM294v231)
+##########Change below lines################
 genomeName <- "BSgenome.Spombe.NCBI.ASM294v231"
 species <- ""
 mergeIndex <- c(1,1)
@@ -32,6 +34,8 @@ sampleLabels <- c(
                   "SRR8360238"
                  ,"SRR8360239"
                  )
+output_file <- "pombe.star.RData"
+###########################
 myTSSr <- new("TSSr", genomeName = genomeName
             ,inputFiles = inputFiles
             ,inputFilesType = inputFilesType
@@ -46,8 +50,8 @@ plotCorrelation(myTSSr, samples = "all")
 exportTSStoBedgraph(myTSSr, data = "raw", format = "bedGraph") 
 exportTSStoBedgraph(myTSSr, data = "raw", format = "BigWig")
 
-save.image(file="pombe.star.RData")
 
+save(TSSr, file = output_file)
 ```
 # 2. Generate a correlation map between biological replicates.
 

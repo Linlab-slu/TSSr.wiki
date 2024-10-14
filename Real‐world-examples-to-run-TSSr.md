@@ -7,10 +7,50 @@ We will use data from [this paper](https://genome.cshlp.org/content/31/1/51.full
 # 1. Generate `.bw` / `.bedGraph` format files from CAGE (CAGE-like) data
 If you want to generate both plus and minus strand TSS singal in `.bw` format or `bedGraph`.
 
-## first step: 
-generate or find a BSgenome package for your species / strain. Please refer to: 
+## First step: 
+generate or find a BSgenome package for your species / strain. Please refer to: https://github.com/Linlab-slu/TSSr/wiki/Build-BSgenome
 
+## Second step:
 
+## Third step:
+
+## Forth step: run TSSr
+```R
+library(TSSr)
+library(Rsamtools)
+library(BSgenome.Spombe.NCBI.ASM294v231)
+genomeName <- "BSgenome.Spombe.NCBI.ASM294v231"
+species <- ""
+mergeIndex <- c(1,1)
+organismName <- "Schizosaccharomyces pombe"
+inputFiles <- c(
+"SRR8360238_Aligned.sortedByCoord.out.bam",
+"SRR8360239_Aligned.sortedByCoord.out.bam"
+)
+inputFilesType <- "bam"
+sampleLabels <- c(
+                  "SRR8360238"
+                 ,"SRR8360239"
+                 )
+myTSSr <- new("TSSr", genomeName = genomeName
+            ,inputFiles = inputFiles
+            ,inputFilesType = inputFilesType
+            ,sampleLabels = 
+            ,sampleLabelsMerged = c(
+                                    "",
+                                )
+            ,mergeIndex = mergeIndex
+            ,organismName = organismName)
+getTSS(myTSSr)
+exportTSStable(myTSSr, data = "raw", merged = "FALSE")
+plotCorrelation(myTSSr, samples = "all")
+
+exportTSStoBedgraph(myTSSr, data = "raw", format = "bedGraph") 
+exportTSStoBedgraph(myTSSr, data = "raw", format = "BigWig")
+
+save.image(file="pombe.star.RData")
+
+```
 # 2. Generate a correlation map between biological replicates.
 
 

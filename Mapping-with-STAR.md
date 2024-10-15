@@ -44,7 +44,7 @@ STAR --runMode alignReads --runThreadN 24 \
 - `--genomeSAindexNbases`: For small genomes, the parameter **--genomeSAindexNbases must to be scaled down**, with a typical value of min(14, log2(GenomeLength)/2 - 1). For example, for 1 megaBase genome, this is equal to 9, for 100 kiloBase genome, this is equal to 7.
 - `--sjdbGTFfile`: path to the GTF file with annotations
 - `--genomeDir`: specifies path to the directory (henceforth called "genome directory" where the genome indices are stored. This directory has to be created (with mkdir) before STAR run and needs to have writing permissions. It is recommended to remove all files from the genome directory before running the genome generation step. This directory path will have to be supplied at the mapping step to identify the reference genome.
-- `--genomeFastaFiles`: 
+- `--genomeFastaFiles`: path(s) to the fasta file with the genome sequences. These files should be plain text FASTA files, **they cannot be zipped.**
 - `--outSAMtype`: default: SAM. 
   1. 1st word:
     - BAM: output BAM without sorting
@@ -109,7 +109,7 @@ In the 2-pass mode, STAR performs the alignment in two steps:
 
 `--twopass1readsN` int: number of reads to process for the 1st step. Use very large number (or default -1) to map all reads in the first step. (default: -1)
 
-**Tried but deprecated options**
+## **Tried but deprecated options**
 Although STAR can generate a bedGraph or wiggle file as output, we find it unsuitable for CAGE data. Because STAR only assign TSS with the first base location as TSS, while in most cases there are G-cap or multiple G there, which will generate incorrect TSS.
 - `--outWigType`: default: None. type of signal output, e.g. "bedGraph" OR "bedGraph read1 5p". **Requires sorted BAM: --outSAMtype BAM SortedByCoordinate**
   - 1st word:

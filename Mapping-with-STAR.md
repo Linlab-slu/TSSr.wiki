@@ -45,12 +45,6 @@ STAR --runMode alignReads --runThreadN 24 \
 - `--sjdbGTFfile`: path to the GTF file with annotations
 - `--genomeDir`: specifies path to the directory (henceforth called "genome directory" where the genome indices are stored. This directory has to be created (with mkdir) before STAR run and needs to have writing permissions. It is recommended to remove all files from the genome directory before running the genome generation step. This directory path will have to be supplied at the mapping step to identify the reference genome.
 - `--genomeFastaFiles`: 
-
-
-
-#### explanation
-- `--runMode`: alignReads: map reads.
-- `--runThreadN`: 
 - `--outSAMtype`: default: SAM. 
   1. 1st word:
     - BAM: output BAM without sorting
@@ -74,7 +68,7 @@ files (*.gz) use --readFilesCommand zcat OR --readFilesCommand gunzip -c. For bz
   3. `Extend5pOfRead1`: fully extend only the 5p of the read1, all other ends: local alignment
   4. `Extend5pOfRead12`: fully extend only the 5p of the both read1 and read2, all other ends: local alignment
 
-  **As you may know, precise 5' end mapping is critical to TSS analysis, so this option should permit us to get accurate TSS locations.**
+  **As you may know, precise 5' end mapping is critical to TSS analysis, so `Extend5pOfRead1` option should permit us to get accurate TSS locations.**
 #### Some options/parameters may help:
 - `--limitBAMsortRAM`: by default the value is 0. But sometimes you will meet this kind of error:
 ```

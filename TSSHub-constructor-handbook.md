@@ -1,0 +1,70 @@
+You can access this [spreadsheet](https://docs.google.com/spreadsheets/d/1ak3mu6ZMJcJ5b0JcBguyEFrX_ZnO_zKkYV5t_haJJKs/edit?usp=sharing) to check what species are available and what species you are interested in. 
+If you have not access permission, please let us know.
+
+Let start step by step:
+
+## 1. Download the `genome file` and `gtf` according to `Genome URL` column with wget
+``` bash
+# For example
+# Download genome
+wget -c https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/000/708/835/GCA_000708835.1_ASM70883v1/GCA_000708835.1_ASM70883v1_genomic.fna.gz
+# Download annotation in gtf format
+wget -c https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/000/708/835/GCA_000708835.1_ASM70883v1/GCA_000708835.1_ASM70883v1_genomic.gtf.gz
+```
+
+## 2. Build BSgenome with the genome you are using:
+clone autoBSgenome first:
+```bash
+# If you haven't a conda env, create it first
+conda create -n tsshub 
+conda activate tsshub
+conda install -c conda-forge -c bioconda prompt_toolkit rich r-base bioconductor-bsgenome
+git clone https://github.com/JohnnyChen1113/autoBSgenome.git
+```
+run autoBSgenome
+```
+python autoBSgenome.py
+```
+
+
+## 3. Download raw data
+You can download CAGE (CAGE-like) data with SRA accession via fastq-dl in `SRA accession` column
+```
+conda install -c bioconda fastq-dl
+
+fastq-dl -a <SRA accession> --prefix <SRA accession> --cpus 8
+```
+
+## 4. Rename the file
+rename the fastq.gz file with `RENAME SAMPLE AS THIS COLUMN` column
+```
+mv <fastq file> <name in RENAME SAMPLE AS THIS COLUMN>
+```
+
+## 5. Intron length statistics
+Using script to get the best
+ 
+
+## 6. Mapping
+Mapping CAGE data with STAR
+
+Build STAR index
+```
+STAR --runMode genomeGenerate \
+--runThreadN 8 \
+--sjdbGTFfile <.gtf file> \
+--genomeDir <genome index output folder> \
+--genomeFastaFiles <genome file>
+```
+mapping
+```
+STAR --runMode alignReads --runThreadN 24 \
+--outSAMtype BAM SortedByCoordinate
+--outSAMorder Paired --outFileNamePrefix <output prefix> \
+--genomeDir <STAR index folder> \
+--readFilesIn <CAGE data> \
+--readFilesCommand zcat \
+--limitBAMsortRAM 1317991407 \
+--alignIntronMax <max intron length> \
+--alignEndsType Extend5pOfRead1
+```

@@ -25,10 +25,10 @@ run autoBSgenome
 ```
 python autoBSgenome.py
 ```
-
+After successfully generating the BSgenome package, please fill in the absolute path of BSgenome packages in the spreadsheet in the `BSgenome location` column.
 
 ## 3. Download raw data
-You can download CAGE (CAGE-like) data with SRA accession via fastq-dl in `SRA accession` column
+You can download CAGE (CAGE-like) data with SRA accession via fastq-dl in the `SRA accession` column
 ```
 conda install -c bioconda fastq-dl
 
@@ -36,13 +36,14 @@ fastq-dl -a <SRA accession> --prefix <SRA accession> --cpus 8
 ```
 
 ## 4. Rename the file
-rename the fastq.gz file with `RENAME SAMPLE AS THIS COLUMN` column
+rename the fastq.gz file with the `RENAME SAMPLE AS THIS COLUMN` column
 ```
 mv <fastq file> <name in RENAME SAMPLE AS THIS COLUMN>
 ```
 
 ## 5. Intron length statistics
-Using script to get the best
+Using this script to get the best value for the option `--alignIntronMax`:
+
  
 
 ## 6. Mapping

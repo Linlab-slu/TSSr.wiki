@@ -1,6 +1,8 @@
 Welcome to the TSSr wiki!
 We will introduce some preparatory steps for your data before importing it into TSSr!
 
+### [TSSHub constructor handbook]()
+
 ### 1. Find or build a BSgenome package 
 * [1.1 How to find or build a BSgenome package for your species](https://github.com/Linlab-slu/TSSr/wiki/Build-BSgenome) 
 ### 2. Raw data quality control and rRNA removal(TBA)
@@ -15,7 +17,7 @@ We will introduce some preparatory steps for your data before importing it into 
 ### 5. Benchmark
 * Pombe
 
-# [TSSHub constructor handbook]()
+
 
 
 ###  [FAQ](https://github.com/Linlab-slu/TSSr/wiki/Frequently-asked-question-(FAQ))

@@ -34,18 +34,36 @@ conda install -c bioconda fastq-dl
 
 fastq-dl -a <SRA accession> --prefix <SRA accession> --cpus 8
 ```
-
+Of course, you can also use other tools as you like to download the data. 😃 
 ## 4. Rename the file
 rename the fastq.gz file with the `RENAME SAMPLE AS THIS COLUMN` column
 ```
 mv <fastq file> <name in RENAME SAMPLE AS THIS COLUMN>
 ```
+Because we will provide the files to TSSHub user, rename with a unified name can help them to have comprehensive information.
 
 ## 5. Intron length statistics
 Using this script to get the best value for the option `--alignIntronMax`:
+You can get the max intron length with this code (Thanks Catherine Bailey! 🎊 ):
+```R
+# Check and install 'GenomicFeatures' package
+if (!require("GenomicFeatures", character.only = TRUE)) {
+    BiocManager::install("GenomicFeatures")
+}
+# Check and install 'txdbmaker' package
+if (!require("txdbmaker", character.only = TRUE)) {
+    BiocManager::install("txdbmaker")
+}
 
- 
-
+library(GenomicFeatures)
+library(rtracklayer)
+annotation <- makeTxDbFromGFF(file = "aluch_annotations.gff", format = "gff")
+introns <- intronsByTranscript(annotation )
+introns <- unlist(introns)
+summary(width(introns))
+quantile(introns$width, 0.95)
+```
+If the result less than 2000, you can just set the `--alignIntronMax 2000`, if the max is an unreasonable large number (like max length is 10k bp 😅 ) you can set the length to the value of quantile 95%
 ## 6. Mapping
 Mapping CAGE data with STAR
 

@@ -37,6 +37,9 @@ STAR --runMode alignReads --runThreadN 24 \
 --alignEndsType Extend5pOfRead1
 ```
 
+**Note:**  
+If you ran STAR with the default alignment parameters (without using `--alignEndsType Extend5pOfRead1`), please ensure that you set `softclippingAllowed = TRUE` when running TSSr.
+
 ----
 #### explanation
 - `--runMode`: Mainly `genomeGenerate` and `alignReads`. `genomeGenerate` is for generate genome index file. `alignReads` is for mapping reads to genome.

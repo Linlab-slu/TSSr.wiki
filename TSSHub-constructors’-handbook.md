@@ -87,3 +87,41 @@ STAR --runMode alignReads --runThreadN 24 \
 --alignIntronMax <max intron length> \
 --alignEndsType Extend5pOfRead1
 ```
+## 7. Call TSS and generate `.bw` file with TSSr
+```R
+##########Load packages################
+library(TSSr)
+library(Rsamtools)
+library(BSgenome.Spombe.NCBI.ASM294v231) # Here change to the BSgenome name you generated for your species
+##########Change below lines################
+genomeName <- "BSgenome.Spombe.NCBI.ASM294v231" # Here change to the BSgenome name you generated for your species
+mergeIndex <- c(1,1)
+organismName <- "Schizosaccharomyces pombe"
+inputFiles <- c(
+"SRR8360238_Aligned.sortedByCoord.out.bam",   # set to your renamed bam files
+"SRR8360239_Aligned.sortedByCoord.out.bam"
+)
+inputFilesType <- "bam"
+sampleLabels <- c(
+                  "SRR8360238"   # set to your renamed file name
+                 ,"SRR8360239"
+                 )
+output_file <- "pombe.star.RData"  # set according to your species
+###########################
+myTSSr <- new("TSSr", genomeName = genomeName
+            ,inputFiles = inputFiles
+            ,inputFilesType = inputFilesType
+            ,sampleLabels = sampleLabels
+            ,sampleLabelsMerged = organismName
+            ,mergeIndex = mergeIndex
+            ,organismName = organismName)
+getTSS(myTSSr)
+exportTSStable(myTSSr, data = "raw", merged = "FALSE")
+plotCorrelation(myTSSr, samples = "all")
+
+exportTSStoBedgraph(myTSSr, data = "raw", format = "bedGraph") 
+exportTSStoBedgraph(myTSSr, data = "raw", format = "BigWig")
+
+
+save(TSSr, file = output_file)
+```

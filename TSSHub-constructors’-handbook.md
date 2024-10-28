@@ -61,7 +61,7 @@ annotation <- makeTxDbFromGFF(file = "aluch_annotations.gff", format = "gff")
 introns <- intronsByTranscript(annotation )
 introns <- unlist(introns)
 summary(width(introns))
-quantile(introns$width, 0.95)
+quantile(width(introns), 0.95)
 ```
 If the result less than 2000, you can just set the `--alignIntronMax 2000`, if the max is an unreasonable large number (like max length is 10k bp 😅 ) you can set the length to the value of quantile 95%
 ## 6. Mapping

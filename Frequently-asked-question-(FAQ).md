@@ -42,3 +42,30 @@ So if you are using a non-splice-aware aligner, like bowtie2, the reads could no
 
 ## Q4: How can we determine the overall intron landscape within UTR regions of a species?
 
+
+## Q5: How to install the tools we need in the analysis process? 
+A5: We recommend you use miniforge. Here is a brief guide.
+1. download the miniforge installer.
+```
+wget -c https://github.com/conda-forge/miniforge/releases/latest/download/Miniforge3-Linux-x86_64.sh
+```
+2. install it with bash.
+Tips: When you been asked "yes" or "no", always choose `yes`. When haven't been asked, just press `ENTER`. 
+```
+bash Miniforge3-Linux-x86_64.sh
+```
+3. set channels
+run these commands to set channles
+```
+conda config --add channels conda-forge
+conda config --add channels bioconda
+```
+
+4. set conda environment
+Don't install all the tools in your `base` environment. Create a new one!
+```
+# create a env called tss
+conda create -n tss
+# install the tools
+conda install star samtools fastq-dl 
+```

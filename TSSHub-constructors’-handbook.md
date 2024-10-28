@@ -124,7 +124,5 @@ normalizeTSS(myTSSr)
 exportTSStoBedgraph(myTSSr, data = "processed", format = "bedGraph") 
 exportTSStoBedgraph(myTSSr, data = "processed", format = "BigWig")
 
-
-
 save(TSSr, file = output_file)
 ```

@@ -119,8 +119,11 @@ getTSS(myTSSr)
 exportTSStable(myTSSr, data = "raw", merged = "FALSE")
 plotCorrelation(myTSSr, samples = "all")
 
-exportTSStoBedgraph(myTSSr, data = "raw", format = "bedGraph") 
-exportTSStoBedgraph(myTSSr, data = "raw", format = "BigWig")
+normalizeTSS(myTSSr)
+
+exportTSStoBedgraph(myTSSr, data = "processed", format = "bedGraph") 
+exportTSStoBedgraph(myTSSr, data = "processed", format = "BigWig")
+
 
 
 save(TSSr, file = output_file)

@@ -112,7 +112,7 @@ myTSSr <- new("TSSr", genomeName = genomeName
             ,inputFiles = inputFiles
             ,inputFilesType = inputFilesType
             ,sampleLabels = sampleLabels
-            ,sampleLabelsMerged = organismName
+            ,sampleLabelsMerged = sampleLabels
             ,mergeIndex = mergeIndex
             ,organismName = organismName)
 getTSS(myTSSr)

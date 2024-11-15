@@ -73,3 +73,10 @@ conda create -n tss
 # install the tools
 conda install star samtools fastq-dl 
 ```
+
+## (TO BE REFINED) Q6：bigwig(.bw) format file generate failed but bedGraph format success, how to get .bw file? 
+```
+seqkit faidx reference.fasta
+cut -f1,2 reference.fasta.fai > genome.chrom.sizes
+bedGraphToBigWig input.bedGraph genome.chrom.sizes output.bw
+```

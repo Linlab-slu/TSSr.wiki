@@ -129,5 +129,17 @@ save(myTSSr, file = output_file)
 
 ## How to deal with STRIPE-seq data
 The only difference of STRIPE-seq and CAGE data is: There are `8 random primer` and `Linker` sequences added to paired-end reads 1. 
- `8 random primer` means the first 8 nucleotide are total random.
+
+`8 random primer` means the first 8 nucleotide are total random.
+
 `Linker` sequence is `TATAGGG`.
+
+So first step is reads trimming.
+
+I generated a script to do that, you can access it here:
+```
+wget -c https://github.com/JohnnyChen1113/tsstk/raw/refs/heads/main/fastq_trimmer
+chmod 777 ./fastq_trimmer
+./fastq_trimmer -inputR1 xxx_1.fastq.gz -inputR2 xxx_2.fastq.gz -outputR1 xxx_1.trimmed.fastq.gz -outputR2 xxx_2.trimmed.fast
+q.gz -threads 8
+```

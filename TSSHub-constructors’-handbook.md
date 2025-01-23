@@ -126,3 +126,8 @@ exportTSStoBedgraph(myTSSr, data = "processed", format = "BigWig")
 
 save(myTSSr, file = output_file)
 ```
+
+## How to deal with STRIPE-seq data
+The only difference of STRIPE-seq and CAGE data is: There are `8 random primer` and `Linker` sequences added to paired-end reads 1. 
+ `8 random primer` means the first 8 nucleotide are total random.
+`Linker` sequence is `TATAGGG`.

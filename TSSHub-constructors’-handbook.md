@@ -127,19 +127,33 @@ exportTSStoBedgraph(myTSSr, data = "processed", format = "BigWig")
 save(myTSSr, file = output_file)
 ```
 
-## How to deal with STRIPE-seq data
-The only difference of STRIPE-seq and CAGE data is: There are `8 random primer` and `Linker` sequences added to paired-end reads 1. 
+## How to Deal with STRIPE-seq Data
 
-`8 random primer` means the first 8 nucleotide are total random.
+The only difference between STRIPE-seq and CAGE data is the presence of **8 random primers** and a **linker sequence** in paired-end reads 1.
 
-`Linker` sequence is `TATAGGG`.
+- **8 random primers**: The first 8 nucleotides of the read are completely random.
+- **Linker sequence**: `TATAGGG`.
 
-So first step is reads trimming.
+### Reads Trimming
 
-I generated a script to do that, you can access it here:
+To process STRIPE-seq data, the first step is to trim the random primers and linker sequence from the reads. 
+
+A script is available to handle this:
+> This script is a multithreaded **FASTQ trimming tool** designed to process single-end or paired-end sequencing data. It reads compressed (gzip) FASTQ files, scans for a specific sequence motif ("TATAGGG"), trims sequences starting after the motif, and ensures the trimmed sequences in paired-end files maintain synchronized lengths.
+
+
+1. Download the script:
 ```
-wget -c https://github.com/JohnnyChen1113/tsstk/raw/refs/heads/main/fastq_trimmer
+   wget -c https://github.com/JohnnyChen1113/tsstk/raw/refs/heads/main/fastq_trimmer
+```
+2. Give the script execute permission:
+```
 chmod 777 ./fastq_trimmer
-./fastq_trimmer -inputR1 xxx_1.fastq.gz -inputR2 xxx_2.fastq.gz -outputR1 xxx_1.trimmed.fastq.gz -outputR2 xxx_2.trimmed.fast
-q.gz -threads 8
 ```
+3. Run the script with the following command: (This is a GO script, so check you have go installed or not first before you run it!)
+```
+./fastq_trimmer -inputR1 xxx_1.fastq.gz -inputR2 xxx_2.fastq.gz \
+-outputR1 xxx_1.trimmed.fastq.gz -outputR2 xxx_2.trimmed.fastq.gz \
+-threads 8
+```
+After trimming, proceed with the standard pipeline for CAGE data. 
